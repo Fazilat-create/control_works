@@ -195,6 +195,13 @@
     <!-- ГЛАВНОЕ МЕНЮ -->
     <div class="subjects-grid" id="mainMenu">
         
+        <div class="subject-card math" role="button" tabindex="0" onclick="showFormatMenu('math_quarter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showFormatMenu('math_quarter')}">
+            <div class="icon">🗝️</div>
+            <h2>Математика (6 класс)</h2>
+            <p>Итоговая контрольная работа-квест «Ключи знаний» · 45 минут</p>
+            <div class="btn">Выбрать формат</div>
+        </div>
+
         <div class="subject-card math" onclick="showFormatMenu('math')">
             <div class="icon">🧮</div>
             <h2>Математика (6 класс)</h2>
@@ -255,6 +262,11 @@
 <script>
     // Ссылки на файлы для тех, у кого есть выбор формата
     const files = {
+        'math_quarter': {
+            title: 'Математика (6 класс) · Ключи знаний',
+            presentation: 'presentations/matematika_6_kontrolnaya.html',
+            worksheet: 'presentations/matematika_6_vse_zadaniya.html'
+        },
         'math': {
             title: 'Математика (6 класс)',
             presentation: 'presentations/math_6_kvest.html',
@@ -275,6 +287,17 @@
         // Записываем ссылки в data-атрибуты карточек
         document.getElementById('presentationCard').dataset.url = files[subjectKey].presentation;
         document.getElementById('worksheetCard').dataset.url = files[subjectKey].worksheet;
+        // Для итоговой математики — ученический квест и демонстрация.
+        const quarter = subjectKey === 'math_quarter';
+        const pc = document.getElementById('presentationCard');
+        const wc = document.getElementById('worksheetCard');
+        pc.querySelector('.icon').textContent = quarter ? '🗝️' : '🖥️';
+        pc.querySelector('h3').textContent = quarter ? 'Интерактивная контрольная' : 'Презентация';
+        pc.querySelector('p').textContent = quarter ? 'Для учеников: квест, задания, отметки о выполнении' : 'Для показа на экране или интерактивной доске';
+        wc.querySelector('.icon').textContent = quarter ? '🖥️' : '📝';
+        wc.querySelector('h3').textContent = quarter ? 'Все задания и правила' : 'Рабочий лист';
+        wc.querySelector('p').textContent = quarter ? 'Для демонстрации учителем: образцы оформления и все задания' : 'Для распечатки и выполнения заданий на бумаге';
+
         
         document.getElementById('formatMenu').style.display = 'block';
         document.getElementById('backBtn').style.display = 'block';
