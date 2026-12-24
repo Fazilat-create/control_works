@@ -197,9 +197,16 @@
     <!-- ГЛАВНОЕ МЕНЮ -->
     <div class="subjects-grid" id="mainMenu">
         
+        <div class="subject-card math" role="button" tabindex="0" onclick="showFormatMenu('math_6a')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showFormatMenu('math_6a')}">
+            <div class="icon">🗝️</div>
+            <h2>Математика (6А класс)</h2>
+            <p>Итоговая контрольная работа-квест «Ключи знаний» · 45 минут</p>
+            <div class="btn">Выбрать формат</div>
+        </div>
+
         <div class="subject-card math" role="button" tabindex="0" onclick="showFormatMenu('math_quarter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showFormatMenu('math_quarter')}">
             <div class="icon">🗝️</div>
-            <h2>Математика (6 класс)</h2>
+            <h2>Математика (остальные 6 классы)</h2>
             <p>Итоговая контрольная работа-квест «Ключи знаний» · 45 минут</p>
             <div class="btn">Выбрать формат</div>
         </div>
@@ -271,8 +278,13 @@
 <script>
     // Ссылки на файлы для тех, у кого есть выбор формата
     const files = {
+        'math_6a': {
+            title: 'Математика (6А класс) · Ключи знаний',
+            presentation: 'presentations/matematika_6a_kontrolnaya.html',
+            worksheet: 'presentations/matematika_6a_vse_zadaniya.html'
+        },
         'math_quarter': {
-            title: 'Математика (6 класс) · Ключи знаний',
+            title: 'Математика (остальные 6 классы) · Ключи знаний',
             presentation: 'presentations/matematika_6_kontrolnaya.html',
             worksheet: 'presentations/matematika_6_vse_zadaniya.html'
         },
@@ -297,7 +309,7 @@
         document.getElementById('presentationCard').dataset.url = files[subjectKey].presentation;
         document.getElementById('worksheetCard').dataset.url = files[subjectKey].worksheet;
         // Для итоговой математики — ученический квест и демонстрация.
-        const quarter = subjectKey === 'math_quarter';
+        const quarter = subjectKey === 'math_quarter' || subjectKey === 'math_6a';
         const pc = document.getElementById('presentationCard');
         const wc = document.getElementById('worksheetCard');
         pc.querySelector('.icon').textContent = quarter ? '🗝️' : '🖥️';
